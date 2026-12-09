@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoSort AI | Waste Classification</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">♻</span> EcoSort <b>AI</b></a>
+    <span class="tag">AI-POWERED WASTE CLASSIFICATION</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">SMARTER WASTE. CLEANER FUTURE.</p>
+        <h1>Give your waste<br><span>a second chance.</span></h1>
+        <p class="hero-copy">Upload a photo or use your camera. EcoSort AI predicts the waste category and suggests how to dispose of it responsibly.</p>
+        <a class="button primary" href="#classifier">Try the classifier ↓</a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="circle">♻</div><div class="leaf leaf-one">✦</div><div class="leaf leaf-two">✧</div>
+        <p>Reduce · Reuse · Recycle</p>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div><strong>4</strong><span>Waste categories</span></div>
+      <div><strong>AI</strong><span>Image recognition</span></div>
+      <div><strong>1 click</strong><span>Simple classification</span></div>
+    </section>
+
+    <section id="classifier" class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE CLASSIFIER</p><h2>Identify your waste</h2></div>
+        <span class="status" id="modelStatus">Model not loaded</span>
+      </div>
+      <div class="model-setup">
+        <label for="modelUrl">Your Teachable Machine model URL</label>
+        <div class="url-row">
+          <input id="modelUrl" type="url" placeholder="https://teachablemachine.withgoogle.com/models/XXXXXXXXX/">
+          <button id="loadModelBtn" class="button dark">Load AI model</button>
+        </div>
+        <small>Train your model first (instructions in README), then paste its shareable model URL here.</small>
+      </div>
+      <div class="work-area">
+        <div class="upload-box">
+          <div class="preview" id="preview"><span class="preview-icon">📷</span><p>Your image preview appears here</p></div>
+          <input type="file" id="imageInput" accept="image/*" hidden>
+          <div class="action-row">
+            <button class="button primary" id="uploadBtn">Upload image</button>
+            <button class="button outline" id="cameraBtn">Use camera</button>
+          </div>
+          <video id="webcam" autoplay playsinline muted hidden></video>
+          <button id="stopCameraBtn" class="button outline" hidden>Stop camera</button>
+          <button id="predictBtn" class="button dark full" disabled>Classify waste</button>
+        </div>
+        <div class="result-box">
+          <p class="eyebrow">AI RESULT</p>
+          <div id="resultIcon" class="result-icon">🌱</div>
+          <h3 id="resultTitle">Waiting for an image</h3>
+          <p id="resultDescription">Load your trained model, then upload an image or start the camera.</p>
+          <div class="confidence"><div class="confidence-label"><span>Confidence</span><b id="confidenceText">—</b></div><div class="bar"><span id="confidenceBar"></span></div></div>
+          <div id="allPredictions" class="predictions"></div>
+        </div>
+      </div>
+      <p class="note">Note: This is an educational prototype. Model predictions can be incorrect. Always follow local waste-disposal rules, especially for batteries and hazardous materials.</p>
+    </section>
+
+    <section class="categories">
+      <p class="eyebrow">LEARN TO SORT</p><h2>Know your waste categories</h2>
+      <div class="category-grid">
+        <article class="category-card green"><span>🍌</span><h3>Biodegradable</h3><p>Food scraps, fruit peels, leaves and garden waste.</p></article>
+        <article class="category-card blue"><span>🧴</span><h3>Recyclable</h3><p>Clean paper, cardboard, metal cans and suitable plastic.</p></article>
+        <article class="category-card orange"><span>🔋</span><h3>Hazardous / E-waste</h3><p>Batteries and electronic items. Use an authorised collection point.</p></article>
+        <article class="category-card gray"><span>🗑️</span><h3>General waste</h3><p>Items that cannot be safely composted or recycled locally.</p></article>
+      </div>
+    </section>
+    <section class="about">
+      <h2>Our design-thinking goal</h2>
+      <p>EcoSort AI addresses the problem of incorrect waste segregation. It aims to make sorting easier through a simple image-based assistant that can be tested with students, cleaning staff and campus users.</p>
+    </section>
+  </main>
+  <footer>EcoSort AI · 1st Semester B.E. AI &amp; ML · IDT Lab Prototype</footer>
+  <script src="script.js"></script>
+</body>
+</html>
