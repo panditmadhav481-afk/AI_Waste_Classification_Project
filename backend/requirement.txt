@@ -1,0 +1,4 @@
+flask
+guncorn
+werkzeug
+pillow
