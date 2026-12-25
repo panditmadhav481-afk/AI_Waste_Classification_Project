@@ -137,3 +137,23 @@ try {
   const saved = localStorage.getItem("modelUrl");
   if (saved) { $("modelUrl").value = saved; $("loadModelBtn").click(); }
 } catch (e) {}
+
+// If the Python backend has a model, use it instead of a Teachable Machine URL
+fetch("/health").then(r => r.json()).then(info => {
+  if (!info.model) return;
+  model = {
+    predict: async (source) => {
+      const canvas = document.createElement("canvas");
+      canvas.width = source.videoWidth || source.naturalWidth;
+      canvas.height = source.videoHeight || source.naturalHeight;
+      canvas.getContext("2d").drawImage(source, 0, 0);
+      const form = new FormData();
+      form.append("image", await new Promise(done => canvas.toBlob(done, "image/jpeg")), "waste.jpg");
+      const response = await fetch("/predict", {method: "POST", body: form});
+      if (!response.ok) throw new Error("Prediction request failed");
+      return (await response.json()).predictions;
+    }
+  };
+  setStatus("AI model loaded (server)", true);
+  $("predictBtn").disabled = !selectedImage;
+}).catch(() => {});
