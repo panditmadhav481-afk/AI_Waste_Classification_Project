@@ -31,8 +31,8 @@ $("loadModelBtn").addEventListener("click", async () => {
     $("loadModelBtn").disabled = true;
     model = await tmImage.load(cleanUrl + "model.json", cleanUrl + "metadata.json");
     setStatus("AI model loaded", true);
+    try { localStorage.setItem("modelUrl", cleanUrl); } catch (e) {}
     $("predictBtn").disabled = !selectedImage;
-    alert("AI model loaded successfully!");
   } catch (error) {
     console.error(error);
     model = null;
@@ -48,6 +48,7 @@ $("imageInput").addEventListener("change", (event) => {
   const file = event.target.files[0];
   if (!file) return;
   if (!file.type.startsWith("image/")) return alert("Please choose an image file.");
+  if (webcamStream) $("stopCameraBtn").click();
   const image = new Image();
   image.onload = () => {
     selectedImage = image;
@@ -121,3 +122,18 @@ function guessCategory(label) {
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
+
+// Drag and drop a photo onto the preview box
+$("preview").addEventListener("dragover", (e) => e.preventDefault());
+$("preview").addEventListener("drop", (e) => {
+  e.preventDefault();
+  if (!e.dataTransfer.files.length) return;
+  $("imageInput").files = e.dataTransfer.files;
+  $("imageInput").dispatchEvent(new Event("change"));
+});
+
+// Load the last used model automatically
+try {
+  const saved = localStorage.getItem("modelUrl");
+  if (saved) { $("modelUrl").value = saved; $("loadModelBtn").click(); }
+} catch (e) {}
