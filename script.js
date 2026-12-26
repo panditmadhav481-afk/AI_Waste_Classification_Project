@@ -157,3 +157,16 @@ fetch("/health").then(r => r.json()).then(info => {
   setStatus("AI model loaded (server)", true);
   $("predictBtn").disabled = !selectedImage;
 }).catch(() => {});
+
+// Mobile camera fix
+const video = $("webcam");
+video.muted = true;
+video.autoplay = true;
+video.setAttribute("playsinline", "");
+video.addEventListener("loadedmetadata", () => video.play().catch(console.error));
+
+// Har phone par model apne aap load ho
+if (!$("modelUrl").value) {
+  $("modelUrl").value = "https://teachablemachine.withgoogle.com/models/vHPHjkRBj/";
+  $("loadModelBtn").click();
+}
